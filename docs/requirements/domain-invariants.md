@@ -5,7 +5,8 @@
 - RN-07: uma cobrança ativa por invoice; timeout desconhecido requer reconciliação antes de retry.
 - RN-11–17: uso positivo, deduplicado, janela 35 dias; segundos agregados e arredondados uma vez por ciclo; reserva atômica; registrar consumo real mesmo acima da reserva e bloquear novas autorizações.
 - RN-18/19: account_code único por organização/ambiente; cliente inativo sem novos billings.
-- RN-22–28: evento persistido antes de envio, at-least-once, sem ordem garantida; replay preserva event ID.
+- RN-22–28: evento persistido antes de envio, at-least-once, sem ordem garantida; replay preserva event ID e gera nova delivery ID; replay disponível enquanto o evento estiver no histórico de 90 dias, independentemente da expiração da DLQ (30 dias) — ADR 0004.
 - RN-29–34: split no gateway, sem custódia; subconta aprovada para produção.
 - Assinatura ativa somente após pagamento inicial; cancelamento não reativa por pagamento final; âncora preservada.
+- Cancelamento imediato ou ao final do ciclo: consumo pendente sempre faturado; nunca estorno automático da base antecipada; cancelamento ao final do ciclo mantém acesso e teto até o fim do ciclo e não gera renovação nem nova cobrança antecipada.
 - Toda operação financeira e consulta respeita tenant/env; dinheiro inteiro em centavos, preço unitário decimal, sem float.

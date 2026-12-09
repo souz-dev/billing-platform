@@ -130,3 +130,15 @@ Exemplo de referência. Cada empresa define os valores do próprio negócio.
 
 
 Consultar PROJECT_CONTEXT.md para refinamentos posteriores. Preservar IDs RN nos testes.
+
+## Decisões posteriores (2026-12-09)
+
+Refinam as regras acima sem alterar seus IDs. Decididas por Hiago; detalhes pendentes em `docs/adr/0002-open-decisions.md`.
+
+- **Cancelamento de assinatura:** suportado de duas formas.
+  - **Imediato:** a assinatura encerra na solicitação; o consumo pendente é faturado em invoice final; a base antecipada já cobrada não é estornada automaticamente.
+  - **Ao final do ciclo (agendado):** a assinatura mantém acesso e teto de consumo até o fim do ciclo vigente e não é renovada; não há nova cobrança antecipada de base; o consumo pendente é faturado normalmente em invoice final; sem estorno automático.
+  - Em ambos: pagamento posterior não reativa assinatura cancelada (invariante de domínio).
+  - Pendente: reversão de cancelamento agendado.
+- **RN-28 (DLQ 30 dias):** mantida como DLQ operacional. O replay manual usa o evento persistido e permanece disponível durante os 90 dias de histórico de entregas, mesmo após a expiração na DLQ (ADR 0004).
+- **RN-44 (logs técnicos 30 dias):** mantida para logs técnicos e DLQ. O histórico de entregas de webhook é registro de produto e fica 90 dias (ADR 0004).

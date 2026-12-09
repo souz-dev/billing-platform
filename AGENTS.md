@@ -3,10 +3,11 @@
 Atue como Software Engineer. Implemente apenas a task e o plano aprovados.
 
 ## Contexto obrigatório
-Leia `docs/PROJECT_CONTEXT.md`, as regras e invariantes relevantes, arquitetura, ADRs e a task no Notion. O Git é a referência versionada para contratos técnicos; Notion acompanha trabalho. Em caso de conflito, não escolha silenciosamente: registre e solicite decisão.
+Leia `docs/PROJECT_CONTEXT.md`, as regras e invariantes relevantes, arquitetura, ADRs e a task no Notion. Git é a fonte da verdade técnica (especificações, contratos, código, ADRs, planos); Notion é a fonte da verdade de gestão (tasks, milestones, status, dependências) — ADR 0005. Em caso de conflito, não escolha silenciosamente: registre e solicite decisão.
 
 ## Restrições
-- Monólito modular, pnpm Workspaces, API e worker independentes. Turborepo opcional, sujeito a aprovação.
+- Monólito modular, pnpm Workspaces, API e worker independentes. Sem Turborepo/Nx; estrutura mínima, sem pacotes vazios (ADR 0003).
+- Ready = plano técnico aprovado por Hiago e dependências concluídas. Agentes não movem tasks para Ready ou Done sem essas evidências.
 - PostgreSQL é a fonte de verdade; Redis/BullMQ não é armazenamento financeiro definitivo.
 - Isolamento por organização e ambiente, idempotência, dinheiro em centavos, preços imutáveis, outbox/inbox.
 - Nunca armazenar cartão, segredos ou dados pessoais em logs. Não introduzir serviços pagos sem autorização.
