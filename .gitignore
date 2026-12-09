@@ -1,0 +1,13 @@
+cat >> .gitignore <<'EOF'
+
+# AI Agents - Local configuration
+CLAUDE.local.md
+AGENTS.local.md
+.claude/settings.local.json
+.claude/cache/
+.codex/auth.json
+.codex/sessions/
+
+# Local MCP configuration (may contain credentials)
+.mcp.local.json
+EOF

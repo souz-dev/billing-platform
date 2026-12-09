@@ -1,0 +1,11 @@
+# Domain Invariants
+- RN-01/02: chave idempotente escopada por tenant/env/operação; mesma requisição retorna resultado existente, divergência 422; cliente e plano válidos.
+- RN-03/08: paid somente após confirmação do gateway; sem regressão; cancelado final. Overdue derivado do vencimento.
+- RN-05/20: invoice e versão publicada imutáveis; ajustes por novos itens/documentos, não reescrita histórica.
+- RN-07: uma cobrança ativa por invoice; timeout desconhecido requer reconciliação antes de retry.
+- RN-11–17: uso positivo, deduplicado, janela 35 dias; segundos agregados e arredondados uma vez por ciclo; reserva atômica; registrar consumo real mesmo acima da reserva e bloquear novas autorizações.
+- RN-18/19: account_code único por organização/ambiente; cliente inativo sem novos billings.
+- RN-22–28: evento persistido antes de envio, at-least-once, sem ordem garantida; replay preserva event ID.
+- RN-29–34: split no gateway, sem custódia; subconta aprovada para produção.
+- Assinatura ativa somente após pagamento inicial; cancelamento não reativa por pagamento final; âncora preservada.
+- Toda operação financeira e consulta respeita tenant/env; dinheiro inteiro em centavos, preço unitário decimal, sem float.

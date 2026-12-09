@@ -1,0 +1,4 @@
+# Testing Strategy
+Vitest unitário para invariantes, Testcontainers PostgreSQL/Redis para integração, Fastify inject para API, Playwright para portal/dashboard, mocks de gateway e sandbox real, Redocly para OpenAPI, k6 para carga, Toxiproxy ou interrupções controladas para resiliência. Ferramentas propostas, instalar conforme milestone.
+
+Cenários: 100 POSTs idênticos → um billing; chave divergente → 422; Redis offline após commit → recuperação; worker crash após commit → sem duplicata; gateway timeout → unknown/reconcile; callback repetido → uma baixa; reserva concorrente → teto respeitado; real excedente → persistir/bloquear/alertar; webhook replay → mesmo evento/nova entrega; token portal usado duas vezes → negar; cross-tenant/env → negar. Rating Básico 1450 min: 99+210+90=399 reais. Testar restore, p95 e throughput antes do lançamento. Cobertura de regras de cobrança ≥80% como meta original, não substitui testes de invariantes.
