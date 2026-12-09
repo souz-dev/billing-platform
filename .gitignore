@@ -8,3 +8,16 @@ AGENTS.local.md
 
 # Local MCP configuration (may contain credentials)
 .mcp.local.json
+
+# Node.js e pnpm
+node_modules/
+dist/
+coverage/
+*.log
+.pnpm-store/
+
+# Ambiente local
+.env
+.env.*
+!.env.example
+.DS_Store
